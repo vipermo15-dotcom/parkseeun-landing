@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박세은 — 정보를 구조화하는 편집디자이너 | 시안 A 지면(紙面)</title>
+<meta name="description" content="편집디자이너 박세은의 포트폴리오. 어린이집 현장에서 2년간 실제 사용자에게 배포한 인쇄물과 그 판단 과정.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --paper:#FBF9F4; --paper-2:#F3EFE4; --paper-raised:#FFFFFF;
+  --ink:#16130E; --ink-soft:#55503F; --ink-faint:#8A8271;
+  --rule:#D8D0BC; --rule-strong:#B3A88C;
+  --spot:#B23A2E; --spot-soft:#F0E2DD;
+  --serif:'Noto Serif KR',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo',sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --max:1120px; --gut:clamp(1.25rem,5vw,4rem);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="dark"]{
+  --paper:#14120D; --paper-2:#1C1913; --paper-raised:#211D16;
+  --ink:#EFE8D8; --ink-soft:#B4AB94; --ink-faint:#7E7663;
+  --rule:#39331F; --rule-strong:#584F35;
+  --spot:#E0685A; --spot-soft:#2C1F1C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  transition:background .4s var(--ease), color .4s var(--ease);
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+
+/* ── 판권 레일 ───────────────────────── */
+.rail{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+}
+.rail-in{max-width:var(--max);margin:0 auto;padding:.7rem var(--gut);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.imprint{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;
+  color:var(--ink-faint);text-transform:uppercase;white-space:nowrap}
+.imprint b{color:var(--ink);font-weight:600}
+.nav{display:flex;gap:1.4rem;font-size:.8rem;letter-spacing:.02em}
+.nav a{text-decoration:none;color:var(--ink-soft);padding-bottom:2px;
+  border-bottom:1px solid transparent;transition:.25s}
+.nav a:hover{color:var(--ink);border-color:var(--spot)}
+.tgl{width:30px;height:30px;border:1px solid var(--rule-strong);background:none;
+  color:var(--ink);border-radius:50%;cursor:pointer;font-size:.75rem;line-height:1;
+  display:grid;place-items:center;flex:none}
+.tgl:hover{border-color:var(--spot)}
+@media(max-width:820px){.nav{display:none}.imprint{font-size:.6rem;white-space:normal}}
+
+/* ── 표지 ───────────────────────── */
+.cover{position:relative;padding:clamp(7rem,16vh,11rem) 0 clamp(4rem,8vh,6rem);overflow:hidden}
+.trim{position:absolute;width:44px;height:44px;pointer-events:none;opacity:.7}
+.trim::before,.trim::after{content:'';position:absolute;background:var(--rule-strong)}
+.trim::before{width:100%;height:1px} .trim::after{height:100%;width:1px}
+.trim.tl{top:80px;left:24px} .trim.tl::before{top:0} .trim.tl::after{left:0}
+.trim.tr{top:80px;right:24px} .trim.tr::before{top:0;right:0} .trim.tr::after{right:0}
+.trim.bl{bottom:24px;left:24px} .trim.bl::before{bottom:0} .trim.bl::after{left:0;bottom:0}
+.trim.br{bottom:24px;right:24px} .trim.br::before{bottom:0;right:0} .trim.br::after{right:0;bottom:0}
+@media(max-width:900px){.trim{display:none}}
+
+.format-tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;
+  color:var(--ink-faint);text-transform:uppercase;margin-bottom:2.2rem}
+.cover h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.35rem,6.4vw,4.5rem);line-height:1.24;letter-spacing:-.02em;
+  max-width:16ch;
+}
+.cover h1 .dot{color:var(--spot)}
+.cover .sub{
+  font-family:var(--serif);font-weight:300;font-style:italic;
+  font-size:clamp(.95rem,1.9vw,1.2rem);color:var(--ink-soft);
+  margin-top:1.1rem;letter-spacing:.01em;
+}
+.byline{margin-top:2.6rem;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.byline .name{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+.byline .role{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;
+  color:var(--ink-faint);text-transform:uppercase}
+
+.lead{margin-top:2.4rem;max-width:56ch;font-size:1.02rem;color:var(--ink-soft);line-height:1.95}
+.lead strong{color:var(--ink);font-weight:600;box-shadow:inset 0 -.42em 0 var(--spot-soft)}
+
+.cta-row{margin-top:2.6rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;
+  font-size:.88rem;font-weight:600;text-decoration:none;border:1px solid var(--ink);
+  transition:.25s var(--ease)}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{background:var(--spot);border-color:var(--spot)}
+.btn-line{background:none;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* ── 발행 정보 ───────────────────────── */
+.pubinfo{margin-top:4rem;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(4,1fr)}
+.pubinfo div{padding:1.15rem 1.1rem 1.25rem;border-right:1px solid var(--rule)}
+.pubinfo div:last-child{border-right:none}
+.pubinfo dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  color:var(--ink-faint);text-transform:uppercase;margin-bottom:.45rem}
+.pubinfo dd{font-size:.85rem;line-height:1.55}
+@media(max-width:760px){.pubinfo{grid-template-columns:1fr 1fr}
+  .pubinfo div:nth-child(2n){border-right:none}
+  .pubinfo div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+/* ── 섹션 공통 ───────────────────────── */
+section{padding:clamp(4.5rem,10vh,7.5rem) 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:1.1rem;margin-bottom:2.6rem}
+.folio{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--spot);
+  border:1px solid var(--spot);padding:.2rem .5rem;flex:none;line-height:1.4}
+.sec-head h2{font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.01em;line-height:1.35}
+.sec-head .en{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  color:var(--ink-faint);text-transform:uppercase;margin-left:auto;white-space:nowrap}
+@media(max-width:700px){.sec-head .en{display:none}}
+
+/* ── 목차 ───────────────────────── */
+.toc{border-top:1px solid var(--rule)}
+.toc a{display:flex;align-items:baseline;gap:1rem;padding:1.05rem .2rem;
+  border-bottom:1px solid var(--rule);text-decoration:none;transition:.25s}
+.toc a:hover{background:var(--paper-2);padding-left:.9rem}
+.toc .num{font-family:var(--mono);font-size:.72rem;color:var(--spot);flex:none;width:2.2rem}
+.toc .ttl{font-family:var(--serif);font-size:1.02rem;font-weight:600;flex:none}
+.toc .dsc{font-size:.83rem;color:var(--ink-faint);flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toc .pg{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);flex:none}
+@media(max-width:640px){.toc .dsc{display:none}}
+
+/* ── 편집 소견 ───────────────────────── */
+.opinion{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+@media(max-width:880px){.opinion{grid-template-columns:1fr}}
+.opinion p{margin-bottom:1.35rem;line-height:1.98;color:var(--ink-soft)}
+.opinion p:first-of-type{font-family:var(--serif);font-size:1.22rem;line-height:1.85;
+  color:var(--ink);font-weight:400}
+.opinion p:first-of-type::first-letter{
+  font-family:var(--serif);float:left;font-size:3.5rem;line-height:.9;
+  padding:.12em .14em 0 0;color:var(--spot);font-weight:600}
+.opinion strong{color:var(--ink);font-weight:600}
+.evidence{border:1px solid var(--rule);background:var(--paper-raised)}
+.evidence h3{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);padding:1rem 1.2rem;
+  border-bottom:1px solid var(--rule);font-weight:500}
+.evidence li{list-style:none;padding:1rem 1.2rem;border-bottom:1px solid var(--rule);
+  font-size:.87rem;line-height:1.7}
+.evidence li:last-child{border-bottom:none}
+.evidence b{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--spot);
+  font-weight:600;line-height:1.3;margin-bottom:.15rem}
+.chk{display:inline-block;font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;
+  color:var(--spot);border:1px dashed var(--spot);padding:.05rem .32rem;
+  vertical-align:.15em;margin-left:.35rem;opacity:.85}
+
+/* ── 케이스 ───────────────────────── */
+.case{border-top:1px solid var(--rule);padding-top:2.6rem;margin-top:3.4rem}
+.case:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.case-top{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.case-no{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--spot)}
+.case-kind{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  color:var(--ink-faint);text-transform:uppercase;margin-left:auto}
+.case h3{font-family:var(--serif);font-size:clamp(1.3rem,2.8vw,1.8rem);font-weight:600;
+  line-height:1.4;margin-bottom:1.6rem}
+.case-body{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+@media(max-width:900px){.case-body{grid-template-columns:1fr}}
+.plates{display:grid;gap:.9rem}
+.plate{border:1px solid var(--rule);background:var(--paper-raised);padding:.55rem}
+.plate figcaption{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;
+  color:var(--ink-faint);padding:.5rem .25rem 0;line-height:1.5}
+.plates.two{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.plates.two{grid-template-columns:1fr}}
+
+.judgment{display:grid;gap:0;border:1px solid var(--rule);background:var(--paper-raised)}
+.judgment div{padding:1.05rem 1.2rem;border-bottom:1px solid var(--rule)}
+.judgment div:last-child{border-bottom:none}
+.judgment dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--spot);margin-bottom:.4rem}
+.judgment dd{font-size:.88rem;line-height:1.78;color:var(--ink-soft)}
+.judgment dd strong{color:var(--ink);font-weight:600}
+
+.spec{margin-top:1.1rem;border:1px solid var(--rule-strong);background:var(--paper-2)}
+.spec h4{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:.75rem 1.1rem;border-bottom:1px solid var(--rule);color:var(--ink);font-weight:600}
+.spec table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.74rem}
+.spec th,.spec td{padding:.52rem 1.1rem;text-align:left;vertical-align:top;line-height:1.6}
+.spec th{color:var(--ink-faint);font-weight:400;width:38%;white-space:nowrap}
+.spec td{color:var(--ink)}
+.spec tr+tr th,.spec tr+tr td{border-top:1px dotted var(--rule)}
+
+/* ── 활자 견본 (스킬) ───────────────────────── */
+.specimen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;
+  border:1px solid var(--rule)}
+.spec-cell{padding:1.5rem 1.35rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.spec-cell h4{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:1rem;font-weight:500}
+.spec-cell ul{list-style:none}
+.spec-cell li{display:flex;justify-content:space-between;gap:.6rem;padding:.42rem 0;
+  font-size:.86rem;border-bottom:1px dotted var(--rule)}
+.spec-cell li:last-child{border-bottom:none}
+.spec-cell li span{font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);flex:none}
+.ai-note{margin-top:1.8rem;border-left:2px solid var(--spot);padding:.3rem 0 .3rem 1.2rem;
+  font-size:.88rem;color:var(--ink-soft);line-height:1.9;max-width:72ch}
+.ai-note b{color:var(--ink);font-family:var(--serif)}
+
+/* ── 기여 제안 3사 ───────────────────────── */
+.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+@media(max-width:880px){.targets{grid-template-columns:1fr}}
+.target{padding:1.7rem 1.4rem;border-right:1px solid var(--rule)}
+.target:last-child{border-right:none}
+@media(max-width:880px){.target{border-right:none;border-bottom:1px solid var(--rule)}
+  .target:last-child{border-bottom:none}}
+.target .cat{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:.5rem}
+.target h3{font-family:var(--serif);font-size:1.18rem;font-weight:600;margin-bottom:.9rem}
+.target h3 em{font-style:normal;color:var(--spot)}
+.target p{font-size:.86rem;color:var(--ink-soft);line-height:1.8;margin-bottom:1rem}
+.target ul{list-style:none;border-top:1px dotted var(--rule);padding-top:.85rem}
+.target li{font-size:.82rem;padding:.3rem 0 .3rem 1rem;position:relative;color:var(--ink-soft)}
+.target li::before{content:'—';position:absolute;left:0;color:var(--spot)}
+
+/* ── 이력 ───────────────────────── */
+.record{border-top:1px solid var(--rule)}
+.rec{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.25rem .2rem;
+  border-bottom:1px solid var(--rule)}
+@media(max-width:640px){.rec{grid-template-columns:1fr;gap:.35rem}}
+.rec .when{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);padding-top:.25rem}
+.rec .what h4{font-family:var(--serif);font-size:1.02rem;font-weight:600;margin-bottom:.2rem}
+.rec .what .org{font-size:.8rem;color:var(--ink-faint);margin-bottom:.5rem}
+.rec .what p{font-size:.86rem;color:var(--ink-soft);line-height:1.8}
+details.aside{margin-top:1.6rem;border:1px dashed var(--rule-strong);padding:0}
+details.aside summary{cursor:pointer;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:.9rem 1.1rem}
+details.aside summary:hover{color:var(--spot)}
+details.aside .in{padding:0 1.1rem 1.1rem;font-size:.83rem;color:var(--ink-soft);line-height:1.85}
+
+/* ── 콜로폰 ───────────────────────── */
+.colophon{background:var(--ink);color:var(--paper);border-top:none}
+.colophon .sec-head h2{color:var(--paper)}
+.colophon .folio{color:var(--paper);border-color:var(--paper)}
+.colophon .en{color:rgba(255,255,255,.4)}
+.colo-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media(max-width:820px){.colo-grid{grid-template-columns:1fr}}
+.colo-grid .say{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.85rem);
+  line-height:1.6;font-weight:400}
+.colo-grid .say em{font-style:normal;color:#E0685A}
+.colo-cta{margin-top:2rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.colophon .btn{border-color:var(--paper)}
+.colophon .btn-fill{background:var(--paper);color:var(--ink)}
+.colophon .btn-fill:hover{background:#E0685A;border-color:#E0685A;color:#fff}
+.colophon .btn-line{color:var(--paper)}
+.colophon .btn-line:hover{background:var(--paper);color:var(--ink)}
+.imprint-list{border-top:1px solid rgba(255,255,255,.18)}
+.imprint-list div{display:flex;gap:1rem;padding:.85rem 0;
+  border-bottom:1px solid rgba(255,255,255,.12);font-size:.87rem}
+.imprint-list dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.45);width:5.5rem;flex:none;padding-top:.2rem}
+.imprint-list dd a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.imprint-list dd a:hover{color:#E0685A;border-color:#E0685A}
+footer{padding:2rem 0 3rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;
+  color:rgba(255,255,255,.4);text-align:center;background:var(--ink)}
+
+/* ── 모션 ───────────────────────── */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="rail-in">
+    <div class="imprint"><b>박세은</b> · Editorial &amp; Publication Designer · 2026</div>
+    <nav class="nav">
+      <a href="#opinion">편집 소견</a>
+      <a href="#cases">작업</a>
+      <a href="#tools">조판 도구</a>
+      <a href="#targets">기여 제안</a>
+      <a href="#record">이력</a>
+      <a href="#colophon">연락</a>
+    </nav>
+    <button class="tgl" id="tgl" aria-label="밝기 전환">◑</button>
+  </div>
+</div>
+
+<!-- 표지 -->
+<header class="cover">
+  <span class="trim tl"></span><span class="trim tr"></span>
+  <span class="trim bl"></span><span class="trim br"></span>
+  <div class="wrap">
+    <div class="format-tag rise">Portfolio 2026 · 지면(紙面) 판 · 편집 / 인쇄 / 출판</div>
+    <h1 class="rise">정보를 구조화하는<br>편집디자이너<span class="dot">.</span></h1>
+    <p class="sub rise">An Editorial Designer Who Structures Information</p>
+
+    <div class="byline rise">
+      <span class="name">박세은</span>
+      <span class="role">Park Seeun — Seoul, Korea</span>
+    </div>
+
+    <p class="lead rise">
+      2년간 어린이집에서 매달 행사 리플렛과 포스터를 만들어
+      <strong>실제 학부모와 교사에게 배포</strong>했습니다.
+      무엇을 남기고 무엇을 뺄지 정하는 일이 디자인의 절반이라는 것을 그때 배웠고,
+      지금은 그 판단을 인쇄·출판 지면 위에서 하려 합니다.
+    </p>
+
+    <div class="cta-row rise">
+      <a class="btn btn-fill" href="mailto:seeun3258@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%84%B8%EC%9D%80%20%ED%8E%B8%EC%A7%91%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88">이메일로 연락하기 →</a>
+      <a class="btn btn-line" href="#cases">작업 먼저 보기</a>
+    </div>
+
+    <dl class="pubinfo rise">
+      <div><dt>Focus</dt><dd>편집디자인 · 리플렛/포스터<br>정보 시각화</dd></div>
+      <div><dt>Learning</dt><dd>서울시중부기술교육원<br>컴퓨터그래픽디자인 실무자 양성과정<br>2026.03 – 2026.09</dd></div>
+      <div><dt>Certified</dt><dd>GTQ 일러스트 1급<br>GTQ 그래픽기술자격 1급</dd></div>
+      <div><dt>Status</dt><dd>2026년 하반기<br>신입 지원 중</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- 목차 -->
+<section id="contents">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">00</span>
+      <h2>목차</h2>
+      <span class="en">Contents</span>
+    </div>
+    <nav class="toc rise">
+      <a href="#opinion"><span class="num">01</span><span class="ttl">편집 소견</span><span class="dsc">보육교사가 편집디자인으로 넘어온 이유</span><span class="pg">p.02</span></a>
+      <a href="#cases"><span class="num">02</span><span class="ttl">작업 세 건</span><span class="dsc">리플렛 · 사진첩 · 이모티콘 — 판단과 인쇄 사양</span><span class="pg">p.03</span></a>
+      <a href="#tools"><span class="num">03</span><span class="ttl">조판 도구</span><span class="dsc">다루는 소프트웨어와 AI 활용 범위</span><span class="pg">p.06</span></a>
+      <a href="#targets"><span class="num">04</span><span class="ttl">기여 제안</span><span class="dsc">시스펜 · 유연 · 미진사에서 맡고 싶은 일</span><span class="pg">p.07</span></a>
+      <a href="#record"><span class="num">05</span><span class="ttl">이력</span><span class="dsc">학력 · 경력 · 자격</span><span class="pg">p.08</span></a>
+      <a href="#colophon"><span class="num">06</span><span class="ttl">콜로폰</span><span class="dsc">연락처 및 판권</span><span class="pg">p.09</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- 편집 소견 -->
+<section id="opinion">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">01</span>
+      <h2>왜 보육교사가 편집디자인인가</h2>
+      <span class="en">Editor's Note</span>
+    </div>
+    <div class="opinion">
+      <div class="rise">
+        <p>
+          어린이집은 매달 행사를 합니다. 그때마다 교사가 리플렛과 포스터를 만들어
+          아이와 학부모에게 나눠줍니다. 저는 2년 동안 그 일을 했습니다.
+        </p>
+        <p>
+          이 일에는 디자인 과제에 없는 것이 있었습니다. <strong>독자가 실재했고,
+          마감이 있었고, 인쇄해서 손에 쥐여줘야 했습니다.</strong>
+          어린이날·바자회·학부모 참여행사마다 전달할 내용은 넘쳐났지만
+          A4 한 장에 다 넣을 수는 없었습니다. 그래서 매번 <strong>무엇을 남기고
+          무엇을 뺄지</strong> 정해야 했고, 그 기준을 세우는 일이 결국 디자인의 절반이라는 걸 알았습니다.
+        </p>
+        <p>
+          결과물을 낼 때마다 원장님과 주임 선생님의 피드백을 받았고,
+          다음 행사에서 고쳤습니다. <strong>만들고 → 배포하고 → 피드백받고 → 고치는
+          사이클을 2년간 반복</strong>한 것이 지금 제가 가진 유일한 실무 경험이자,
+          비전공자로서 내세울 수 있는 근거입니다.
+        </p>
+        <p>
+          비전공이라는 점을 숨기지 않겠습니다. 대신 도구는 양성과정과 GTQ 1급 두 종으로 채웠고,
+          판단은 현장에서 이미 채웠습니다. <strong>인쇄물을 만들어 실제 사람에게 건네본 경험</strong>이
+          제가 신입으로서 가장 먼저 내밀 수 있는 것입니다.
+        </p>
+      </div>
+
+      <div class="evidence rise">
+        <h3>근거</h3>
+        <ul>
+          <li>
+            <b>2년</b>
+            어린이집 담임교사로 근무하며 행사 인쇄물 제작 담당
+            <div style="margin-top:.4rem;font-size:.78rem;color:var(--ink-faint)">코레일오류동어린이집 · 2023.03–2025.02</div>
+          </li>
+          <li>
+            <b>20건<span class="chk">확인</span></b>
+            제작·배포한 인쇄물 (월 1회 행사 기준 추산)
+            <div style="margin-top:.4rem;font-size:.78rem;color:var(--ink-faint)">리플렛 · 포스터 · 사후 사진첩</div>
+          </li>
+          <li>
+            <b>우수상</b>
+            푸르니보육지원재단 이모티콘 공모전
+            <div style="margin-top:.4rem;font-size:.78rem;color:var(--ink-faint)">재단 소속 교사 대상 · 외부 검증 지표</div>
+          </li>
+          <li>
+            <b>1급 ×2</b>
+            GTQ 일러스트 1급 · GTQ 그래픽기술자격 1급
+            <div style="margin-top:.4rem;font-size:.78rem;color:var(--ink-faint)">한국생산성본부 · 2026.06.26</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 작업 -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">02</span>
+      <h2>작업 세 건</h2>
+      <span class="en">Selected Works</span>
+    </div>
+
+    <!-- CASE 01 -->
+    <article class="case rise">
+      <div class="case-top">
+        <span class="case-no">CASE 01</span>
+        <span class="case-kind">Leaflet · 2단 접지</span>
+      </div>
+      <h3>행복 나눔 가게 — 바자회 안내 리플렛</h3>
+      <div class="case-body">
+        <div class="plates">
+          <figure class="plate">
+            <img src="../assets/work-leaflet-cover.jpg" alt="바자회 안내 리플렛 표지. 크라프트지 질감 위에 '행복 나눔 가게에 초대합니다' 제목과 바자회 일러스트가 마스킹테이프로 붙여진 듯한 구성.">
+            <figcaption>도판 1 — 표지. 크라프트 질감과 마스킹테이프 모티프로 '동네 가게' 정서를 만들고, 제목·일러스트만 남김</figcaption>
+          </figure>
+          <figure class="plate">
+            <img src="../assets/work-leaflet-inside.jpg" alt="리플렛 내지. 인사말, 환전 및 구매 안내, 가정에서의 준비물, 자원봉사자 모집 항목이 체크 표시와 함께 구획되어 있음.">
+            <figcaption>도판 2 — 내지. 학부모가 실제로 '해야 하는 일'만 체크 항목으로 분리 (일부 내용은 개인정보로 가림 처리)</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <dl class="judgment">
+            <div>
+              <dt>Problem — 문제</dt>
+              <dd>행사 공지에 담아야 할 내용이 인사말·일정·환전 방법·준비물·봉사자 모집까지 다섯 갈래였습니다.
+                  그런데 <strong>학부모는 이 종이를 냉장고에 붙여두고 3초씩 본다</strong>는 게 현장의 실제 조건이었습니다.</dd>
+            </div>
+            <div>
+              <dt>Decision — 판단</dt>
+              <dd>표지에서는 <strong>제목과 그림만 남기고 정보를 전부 뺐습니다.</strong> 표지의 목적은 설명이 아니라 '펼치게 만들기'라고 봤습니다.<br>
+                  내지에서는 읽을거리(인사말)와 <strong>해야 할 일(환전·준비물·봉사)을 분리</strong>하고, 후자에만 체크 표시를 붙여 시선이 먼저 가게 했습니다.</dd>
+            </div>
+            <div>
+              <dt>Result — 결과</dt>
+              <dd>원장·주임 선생님으로부터 "내용이 눈에 들어온다"는 평가를 받았고, 이후 행사 인쇄물 제작을 계속 맡았습니다.
+                  자원봉사자 신청 경로를 한 곳으로 모은 뒤 담임교사에게 문의가 집중되는 혼선이 줄었습니다.<span class="chk">수치 확인</span></dd>
+            </div>
+          </dl>
+
+          <div class="spec">
+            <h4>인쇄 사양</h4>
+            <table>
+              <tr><th>형태</th><td>2단 접지 리플렛 (표지 + 내지)</td></tr>
+              <tr><th>판형</th><td>A4 기준<span class="chk">확인</span></td></tr>
+              <tr><th>인쇄</th><td>원내 컬러 출력<span class="chk">확인</span></td></tr>
+              <tr><th>배포 부수</th><td>원아 가정 수 기준<span class="chk">확인</span></td></tr>
+              <tr><th>독자</th><td>재원 아동 학부모</td></tr>
+              <tr><th>배포 경로</th><td>가정통신문 동봉 · 현관 게시</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 02 -->
+    <article class="case rise">
+      <div class="case-top">
+        <span class="case-no">CASE 02</span>
+        <span class="case-kind">Photo Book · 사후 보고</span>
+      </div>
+      <h3>행사 사후 사진첩 — 밥이야~호 / 추석맞이 한마당</h3>
+      <div class="case-body">
+        <div class="plates">
+          <figure class="plate">
+            <img src="../assets/work-photobook-picnic.jpg" alt="'밥이야~호' 행사 사진첩. 나비반과 토끼반을 좌우로 나누고 김밥 만들기와 피크닉 사진을 각 4장씩 배치, 하단에 꽃 일러스트.">
+            <figcaption>도판 3 — 반(班)을 좌우 대칭으로 나눠 학부모가 자기 아이의 반을 즉시 찾도록 설계</figcaption>
+          </figure>
+          <figure class="plate">
+            <img src="../assets/work-photobook-chuseok.jpg" alt="'추석맞이 한마당 행사' 사진첩. 10개 놀이 활동 사진을 2행 5열 그리드로 배치하고 각 사진 아래 활동명 라벨을 색상 태그로 표시.">
+            <figcaption>도판 4 — 활동 10종을 균등 그리드로 배열하고 라벨 색을 순환시켜 시선이 한 곳에 고이지 않게 함</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <dl class="judgment">
+            <div>
+              <dt>Problem — 문제</dt>
+              <dd>행사 하나에 사진이 수백 장 나옵니다. 학부모가 보고 싶은 건 <strong>'우리 아이가 무엇을 했는가'</strong> 하나인데,
+                  사진을 그냥 나열하면 그 답을 찾는 데 시간이 걸립니다.</dd>
+            </div>
+            <div>
+              <dt>Decision — 판단</dt>
+              <dd><strong>선별 기준을 먼저 정했습니다.</strong> ① 표준보육과정 영역이 균등하게 들어갈 것,
+                  ② 반별로 같은 수량일 것, ③ 아동이 활동하는 장면일 것.<br>
+                  배치는 <strong>반(班) → 활동 → 사진</strong> 순서의 위계로 고정하고, 활동명을 사진 아래 라벨로 못박아
+                  '설명 없이도 읽히는' 상태를 만들었습니다.</dd>
+            </div>
+            <div>
+              <dt>Result — 결과</dt>
+              <dd>얼굴 노출에 대한 <strong>검열 절차를 별도로 두어</strong> 게시 전 모자이크 처리를 표준화했습니다.
+                  이후 행사 사후 보고물의 기본 틀로 계속 사용되었습니다.</dd>
+            </div>
+          </dl>
+
+          <div class="spec">
+            <h4>인쇄 사양</h4>
+            <table>
+              <tr><th>형태</th><td>가로형 낱장 사진첩 (행사별 1–2매)</td></tr>
+              <tr><th>판형</th><td>가로형 A4<span class="chk">확인</span></td></tr>
+              <tr><th>인쇄</th><td>원내 컬러 출력 · 게시용<span class="chk">확인</span></td></tr>
+              <tr><th>개인정보</th><td>아동 얼굴 모자이크 처리 후 게시</td></tr>
+              <tr><th>독자</th><td>재원 아동 학부모 · 원내 교직원</td></tr>
+              <tr><th>배포 경로</th><td>원내 게시 · 가정 배포</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 03 -->
+    <article class="case rise">
+      <div class="case-top">
+        <span class="case-no">CASE 03</span>
+        <span class="case-kind">Character · 공모전 우수상</span>
+      </div>
+      <h3>푸르니보육지원재단 이모티콘 공모전 — 우수상</h3>
+      <div class="case-body">
+        <div class="plates">
+          <figure class="plate">
+            <img src="../assets/work-emoticon.jpg" alt="이모티콘 12종 시트. 노란 캐릭터가 '선생님이 최고', '괜찮아', '야호 현장학습', '도와줘', '커피 타임', '열일' 등 보육교사의 일상 상황을 표현.">
+            <figcaption>도판 5 — 12종 세트. 교사가 실제로 쓰는 문장과 상황만 채택하고, 재단 상징색·물품을 캐릭터에 반영</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <dl class="judgment">
+            <div>
+              <dt>Problem — 문제</dt>
+              <dd>이모티콘은 <strong>한 칸에 한 장면</strong>입니다. 설명할 여백이 없습니다.
+                  게다가 사용자는 불특정 다수가 아니라 <strong>재단 소속 보육교사</strong>라는 좁은 집단이었습니다.</dd>
+            </div>
+            <div>
+              <dt>Decision — 판단</dt>
+              <dd>동료 교사들이 실제로 주고받는 말에서 출발했습니다 — "도와줘", "열일", "선생님 잘 있지요?", "우리 애들 많이 컸다".
+                  <strong>일반적인 감정 표현 대신 이 직군만 아는 상황</strong>을 골랐습니다.<br>
+                  재단 상징색과 교사들이 쓰는 물품을 캐릭터에 넣어 <strong>브랜드 정체성을 장면 안에 녹였습니다.</strong></dd>
+            </div>
+            <div>
+              <dt>Result — 결과</dt>
+              <dd><strong>우수상 수상.</strong> 한 장의 이미지로 전체 메시지를 전달하는 압축 훈련이었고,
+                  이는 책 표지·아이콘·시리즈 일관성을 다루는 편집 실무와 직접 연결됩니다.</dd>
+            </div>
+          </dl>
+
+          <div class="spec">
+            <h4>제작 사양</h4>
+            <table>
+              <tr><th>구성</th><td>12종 세트</td></tr>
+              <tr><th>대상 사용자</th><td>푸르니보육지원재단 소속 보육교사</td></tr>
+              <tr><th>제작 도구</th><td>드로잉 · 디지털 채색</td></tr>
+              <tr><th>브랜드 요소</th><td>재단 상징색 · 교사 사용 물품 반영</td></tr>
+              <tr><th>결과</th><td>우수상 (참가 규모<span class="chk">확인</span>)</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="cta-row rise" style="margin-top:3.2rem">
+      <a class="btn btn-fill" href="mailto:seeun3258@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%84%B8%EC%9D%80%20%ED%8E%B8%EC%A7%91%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88">이 작업들에 대해 이야기하기 →</a>
+      <a class="btn btn-line" href="https://behance.net/parkseeun" target="_blank" rel="noopener">Behance에서 더 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 조판 도구 -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">03</span>
+      <h2>조판 도구</h2>
+      <span class="en">Typesetting Tools</span>
+    </div>
+    <div class="specimen rise">
+      <div class="spec-cell">
+        <h4>Editorial</h4>
+        <ul>
+          <li>InDesign <span>중급</span></li>
+          <li>Illustrator <span>중급 · GTQ 1급</span></li>
+          <li>Photoshop <span>중급 · GTQ 1급</span></li>
+        </ul>
+      </div>
+      <div class="spec-cell">
+        <h4>Field Practice</h4>
+        <ul>
+          <li>리플렛 · 포스터 제작 <span>2년</span></li>
+          <li>사진 선별 · 편집 <span>2년</span></li>
+          <li>행사 기획 · 환경 구성 <span>2년</span></li>
+        </ul>
+      </div>
+      <div class="spec-cell">
+        <h4>Document</h4>
+        <ul>
+          <li>한글 <span>중급</span></li>
+          <li>엑셀 <span>초급</span></li>
+        </ul>
+      </div>
+      <div class="spec-cell">
+        <h4>Certificate</h4>
+        <ul>
+          <li>GTQ 일러스트 <span>1급</span></li>
+          <li>GTQ 그래픽기술자격 <span>1급</span></li>
+          <li>보육교사 <span>2급</span></li>
+          <li>사회복지사 <span>2급</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ai-note rise">
+      <b>AI는 판단을 대신하지 않습니다.</b><br>
+      초교 단계의 반복 작업만 덜어내고, 남는 시간을 조판과 흐름에 씁니다.
+      원고 교열은 <em>Claude</em>로 맞춤법·표기 통일을 1차 점검한 뒤 최종 판단은 직접 하고,
+      표지 시안 초기에는 이미지 생성 AI로 무드보드와 컬러 팔레트 범위를 넓힙니다.
+      유사 발행물 조사·독자 반응 요약처럼 기획 단계의 정보 수집도 AI로 단축합니다.
+      다만 <em>무엇을 남기고 무엇을 뺄지는 사람이 정합니다.</em>
+    </div>
+  </div>
+</section>
+
+<!-- 기여 제안 -->
+<section id="targets">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">04</span>
+      <h2>이 회사에서 맡고 싶은 일</h2>
+      <span class="en">Where I Want to Contribute</span>
+    </div>
+    <div class="targets rise">
+      <div class="target">
+        <div class="cat">인쇄 · 제조 디자인</div>
+        <h3><em>시스펜</em>에서</h3>
+        <p>인쇄로 넘어가는 물건은 되돌릴 수 없습니다. 2년간 매달 마감이 있는 인쇄물을 만들며
+           <strong>데이터를 넘기기 전에 두 번 확인하는 습관</strong>을 들였습니다.</p>
+        <ul>
+          <li>텍스트 구조화 및 레이아웃 설계</li>
+          <li>인쇄 전 데이터 검수 보조</li>
+          <li>반복 발행물의 포맷 표준화</li>
+        </ul>
+      </div>
+      <div class="target">
+        <div class="cat">아트플랫폼 · 공연기획</div>
+        <h3><em>유연</em>에서</h3>
+        <p>공연 인쇄물은 정보와 정서를 동시에 담아야 합니다. 행사 리플렛에서
+           <strong>일정·준비물 같은 사실과 기대감을 한 장에 공존</strong>시키는 일을 반복했습니다.</p>
+        <ul>
+          <li>공연 포스터 · 프로그램북</li>
+          <li>음반 · 북디자인 보조</li>
+          <li>관객의 읽기 순서 설계</li>
+        </ul>
+      </div>
+      <div class="target">
+        <div class="cat">예술 서적 출판</div>
+        <h3><em>미진사</em>에서</h3>
+        <p>어렸을 때부터 공연·전시의 리플렛과 프로그램북을 모아왔습니다.
+           <strong>긴 호흡의 지면에서 독자를 놓치지 않는 구조</strong>에 관심이 있습니다.</p>
+        <ul>
+          <li>본문 조판 및 챕터 구분</li>
+          <li>도판 배치 · 캡션 정리</li>
+          <li>시리즈 일관성 관리</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 이력 -->
+<section id="record">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">05</span>
+      <h2>이력</h2>
+      <span class="en">Record</span>
+    </div>
+    <div class="record rise">
+      <div class="rec">
+        <div class="when">2026.03 — 2026.09</div>
+        <div class="what">
+          <h4>컴퓨터그래픽디자인 실무자 양성과정 <span style="font-family:var(--mono);font-size:.66rem;color:var(--spot)">수료 예정</span></h4>
+          <div class="org">서울시중부기술교육원</div>
+          <p>편집디자인 실무 도구와 이론을 체계적으로 학습. 과정 중 GTQ 1급 2종 취득.</p>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="when">2026.06.26</div>
+        <div class="what">
+          <h4>GTQ 일러스트 1급 · GTQ 그래픽기술자격 1급</h4>
+          <div class="org">한국생산성본부</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="when">2023.03 — 2025.02</div>
+        <div class="what">
+          <h4>담임교사 · 행사 인쇄물 제작 담당</h4>
+          <div class="org">코레일오류동어린이집</div>
+          <p>행사 포스터·리플렛 제작, 교육 주제에 맞춘 환경 구성, 행사 사후 사진첩 편집을 담당.
+             재직 중 푸르니보육지원재단 이모티콘 공모전 우수상 수상.</p>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="when">2020.03 — 2023.02</div>
+        <div class="what">
+          <h4>아동보육과 졸업</h4>
+          <div class="org">신구대학교 · 경기도 성남시</div>
+        </div>
+      </div>
+      <div class="rec">
+        <div class="when">2017.03 — 2020.02</div>
+        <div class="what">
+          <h4>인문계열 졸업</h4>
+          <div class="org">서울문영여자고등학교 · 서울 관악구</div>
+        </div>
+      </div>
+    </div>
+
+    <details class="aside rise">
+      <summary>＋ 그 밖의 근무 이력 (학습 기간 중 생활 유지)</summary>
+      <div class="in">
+        2025.06–2026.02 스시모도리 · 2025.08–2026.02 CU 누리에뜰 · 2021.09–2023.01 메가MGC커피 봉일시장점.<br>
+        양성과정 학습과 병행해 생활을 유지했습니다. 편집디자인 직무와 직접 관련은 없어 본 이력에서 분리했습니다.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 콜로폰 -->
+<section id="colophon" class="colophon">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">06</span>
+      <h2>콜로폰</h2>
+      <span class="en">Colophon</span>
+    </div>
+    <div class="colo-grid">
+      <div class="rise">
+        <p class="say">
+          정보를 <em>선별하고 구조화해</em> 누군가에게<br>
+          의미 있는 기억으로 남기는 일을<br>
+          지면 위에서 계속하고 싶습니다.
+        </p>
+        <div class="colo-cta">
+          <a class="btn btn-fill" href="mailto:seeun3258@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%84%B8%EC%9D%80%20%ED%8E%B8%EC%A7%91%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88">seeun3258@naver.com</a>
+          <a class="btn btn-line" href="tel:010-7529-5703">010-7529-5703</a>
+        </div>
+      </div>
+      <dl class="imprint-list rise">
+        <div><dt>Name</dt><dd>박세은 Park Seeun</dd></div>
+        <div><dt>Role</dt><dd>Editorial &amp; Publication Designer</dd></div>
+        <div><dt>Based</dt><dd>Seoul, Korea</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:seeun3258@naver.com">seeun3258@naver.com</a></dd></div>
+        <div><dt>Tel</dt><dd><a href="tel:010-7529-5703">010-7529-5703</a></dd></div>
+        <div><dt>Behance</dt><dd><a href="https://behance.net/parkseeun" target="_blank" rel="noopener">behance.net/parkseeun</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/seeun.log" target="_blank" rel="noopener">@seeun.log</a></dd></div>
+        <div><dt>Status</dt><dd>2026년 하반기 신입 지원 중</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 PARK SEEUN · PORTFOLIO 「지면(紙面)」 EDITION · SET IN NOTO SERIF KR &amp; PRETENDARD
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, t=document.getElementById('tgl');
+  var saved=null; try{saved=localStorage.getItem('psa-theme')}catch(e){}
+  if(saved) root.setAttribute('data-theme',saved);
+  t.addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('psa-theme',n)}catch(e){}
+  });
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rise').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i,4)*60)+'ms';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

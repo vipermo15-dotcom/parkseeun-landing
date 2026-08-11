@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박세은 — 정보를 구조화하는 편집디자이너 | 시안 B 구조(構造)</title>
+<meta name="description" content="편집디자이너 박세은의 포트폴리오. 결과물이 아니라 결과물에 도달한 판단을 보여줍니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --canvas:#FFFFFF; --canvas-2:#F6F7F9; --card:#FFFFFF;
+  --ink:#0E0E10; --ink-2:#4B4E57; --ink-3:#8A8E99;
+  --grid:#E6E7EC; --grid-2:#D3D5DD;
+  --blue:#1B45D6; --blue-2:#EDF1FE;
+  --sans:'Pretendard','Apple SD Gothic Neo',sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --max:1180px; --gut:clamp(1.25rem,5vw,3.5rem);
+  --e:cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="dark"]{
+  --canvas:#0B0C0F; --canvas-2:#111318; --card:#14161C;
+  --ink:#F2F3F6; --ink-2:#A8ACB8; --ink-3:#71767F;
+  --grid:#22252D; --grid-2:#2F333D;
+  --blue:#6C8BFF; --blue-2:#151B33;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  transition:background .35s var(--e),color .35s var(--e)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+.mono{font-family:var(--mono)}
+
+/* ── 상단바 ─────────────────── */
+.bar{position:fixed;inset:0 0 auto 0;z-index:70;background:color-mix(in srgb,var(--canvas) 86%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--grid)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:.85rem var(--gut);
+  display:flex;align-items:center;gap:1.2rem}
+.logo{font-weight:800;font-size:1.02rem;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--blue)}
+.bar nav{margin-left:auto;display:flex;gap:1.5rem;font-size:.85rem;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--ink-2);transition:.2s}
+.bar nav a:hover{color:var(--blue)}
+.tgl{width:32px;height:32px;border:1px solid var(--grid-2);background:none;color:var(--ink);
+  border-radius:8px;cursor:pointer;display:grid;place-items:center;font-size:.8rem;flex:none}
+.tgl:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:880px){.bar nav{display:none}.tgl{margin-left:auto}}
+
+/* ── 히어로 ─────────────────── */
+.hero{padding:clamp(7rem,15vh,10rem) 0 clamp(3rem,6vh,4.5rem);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100% 88px, 88px 100%;
+  -webkit-mask-image:radial-gradient(120% 70% at 30% 20%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(120% 70% at 30% 20%,#000 0%,transparent 72%);opacity:.75}
+.hero-in{position:relative;display:grid;grid-template-columns:1.08fr .92fr;
+  gap:clamp(2rem,5vw,4rem);align-items:center}
+@media(max-width:940px){.hero-in{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);
+  font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);
+  border:1px solid var(--blue);border-radius:100px;padding:.32rem .8rem;margin-bottom:1.6rem}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--blue);display:block;
+  animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1.head{font-size:clamp(2.15rem,5.6vw,3.7rem);font-weight:800;line-height:1.18;letter-spacing:-.035em}
+h1.head em{font-style:normal;color:var(--blue);
+  background:linear-gradient(transparent 62%,var(--blue-2) 62%)}
+.hero p.lead{margin-top:1.5rem;max-width:46ch;font-size:1.03rem;color:var(--ink-2);line-height:1.9}
+.hero p.lead b{color:var(--ink);font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.3rem;
+  border:1px solid var(--grid);border-radius:14px;overflow:hidden;background:var(--card)}
+.metrics div{padding:1.05rem 1.1rem;border-right:1px solid var(--grid)}
+.metrics div:last-child{border-right:none}
+.metrics b{display:block;font-size:clamp(1.35rem,3vw,1.75rem);font-weight:800;
+  letter-spacing:-.03em;line-height:1.2;color:var(--blue)}
+.metrics span{font-size:.75rem;color:var(--ink-3);line-height:1.5;display:block;margin-top:.3rem}
+.cta{margin-top:2rem;display:flex;gap:.65rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.85rem 1.45rem;border-radius:10px;
+  font-size:.9rem;font-weight:700;text-decoration:none;border:1.5px solid transparent;transition:.22s var(--e)}
+.btn-p{background:var(--blue);color:#fff}
+.btn-p:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.btn-s{border-color:var(--grid-2);color:var(--ink)}
+.btn-s:hover{border-color:var(--blue);color:var(--blue)}
+
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.75rem}
+.collage figure{border:1px solid var(--grid);border-radius:12px;overflow:hidden;background:var(--card);
+  box-shadow:0 12px 32px -22px rgba(0,0,0,.45)}
+.collage figure:nth-child(1){grid-column:1/-1}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage figure:nth-child(1) img{aspect-ratio:16/8.2}
+.collage figure:nth-child(2) img,.collage figure:nth-child(3) img{aspect-ratio:1/1}
+
+/* ── 섹션 ─────────────────── */
+section{padding:clamp(4rem,9vh,6.5rem) 0;border-top:1px solid var(--grid)}
+.sec-label{display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+.sec-label::after{content:'';height:1px;flex:1;background:var(--grid)}
+h2.sec{font-size:clamp(1.55rem,3.6vw,2.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.sec-sub{margin-top:.75rem;color:var(--ink-2);max-width:62ch;font-size:.98rem;line-height:1.85}
+
+/* ── 직답 Q&A ─────────────────── */
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+@media(max-width:900px){.qa{grid-template-columns:1fr}}
+.qa article{border:1px solid var(--grid);border-radius:14px;padding:1.5rem 1.4rem;background:var(--card);
+  transition:.25s var(--e)}
+.qa article:hover{border-color:var(--blue);transform:translateY(-3px)}
+.qa .q{font-size:.98rem;font-weight:700;line-height:1.55;margin-bottom:.9rem;
+  padding-left:1.6rem;position:relative}
+.qa .q::before{content:'Q';position:absolute;left:0;top:0;font-family:var(--mono);font-size:.75rem;
+  color:#fff;background:var(--ink);width:1.15rem;height:1.15rem;border-radius:5px;
+  display:grid;place-items:center;font-weight:700}
+.qa .a{font-size:.89rem;color:var(--ink-2);line-height:1.85;padding-left:1.6rem;position:relative}
+.qa .a::before{content:'A';position:absolute;left:0;top:0;font-family:var(--mono);font-size:.75rem;
+  color:#fff;background:var(--blue);width:1.15rem;height:1.15rem;border-radius:5px;
+  display:grid;place-items:center;font-weight:700}
+.qa .a b{color:var(--ink);font-weight:700}
+
+/* ── 케이스 ─────────────────── */
+.case{margin-top:3.2rem;border:1px solid var(--grid);border-radius:18px;overflow:hidden;background:var(--card)}
+.case-hd{padding:1.5rem 1.6rem 1.35rem;border-bottom:1px solid var(--grid);
+  display:flex;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.case-hd .idx{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:#fff;background:var(--blue);
+  padding:.28rem .58rem;border-radius:6px;flex:none}
+.case-hd h3{font-size:clamp(1.1rem,2.4vw,1.42rem);font-weight:800;letter-spacing:-.02em;line-height:1.42}
+.case-hd .tag{margin-left:auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:.4rem}
+@media(max-width:640px){.case-hd .tag{margin-left:0}}
+
+/* 4단계 프로세스 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--grid)}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.flow{grid-template-columns:1fr}}
+.step{padding:1.25rem 1.3rem;border-right:1px solid var(--grid);position:relative}
+.step:last-child{border-right:none}
+@media(max-width:820px){.step:nth-child(2n){border-right:none}
+  .step:nth-child(-n+2){border-bottom:1px solid var(--grid)}}
+@media(max-width:460px){.step{border-right:none;border-bottom:1px solid var(--grid)}
+  .step:last-child{border-bottom:none}}
+.step .no{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--ink-3);margin-bottom:.55rem}
+.step h4{font-size:.94rem;font-weight:700;margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem}
+.step h4::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
+.step p{font-size:.83rem;color:var(--ink-2);line-height:1.75}
+
+.case-body{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
+@media(max-width:900px){.case-body{grid-template-columns:1fr}}
+.shots{padding:1.4rem;display:grid;gap:.85rem;background:var(--canvas-2);border-right:1px solid var(--grid)}
+@media(max-width:900px){.shots{border-right:none;border-bottom:1px solid var(--grid)}}
+.shots.two{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.shots.two{grid-template-columns:1fr}}
+.shot{border:1px solid var(--grid);border-radius:10px;overflow:hidden;background:var(--card)}
+.shot img{width:100%}
+.shot figcaption{font-size:.73rem;color:var(--ink-3);line-height:1.6;padding:.6rem .75rem}
+.notes{padding:1.5rem 1.6rem}
+.note{padding-bottom:1.15rem;margin-bottom:1.15rem;border-bottom:1px dashed var(--grid-2)}
+.note:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.note .k{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:.45rem}
+.note p{font-size:.89rem;color:var(--ink-2);line-height:1.85}
+.note p b{color:var(--ink);font-weight:700}
+.chk{display:inline-block;font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;
+  color:var(--blue);border:1px dashed var(--blue);border-radius:4px;padding:.05rem .32rem;
+  vertical-align:.14em;margin-left:.3rem}
+
+/* ── 위계 데모 ─────────────────── */
+.demo{margin-top:2.4rem;border:1px solid var(--grid);border-radius:18px;overflow:hidden;background:var(--card)}
+.demo-hd{padding:1.2rem 1.5rem;border-bottom:1px solid var(--grid);display:flex;
+  align-items:center;gap:1rem;flex-wrap:wrap}
+.demo-hd strong{font-size:.95rem;font-weight:700}
+.switch{margin-left:auto;display:inline-flex;border:1px solid var(--grid-2);border-radius:100px;padding:3px;gap:2px}
+.switch button{border:none;background:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
+  padding:.42rem .95rem;border-radius:100px;cursor:pointer;color:var(--ink-3);font-weight:600;transition:.2s}
+.switch button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.demo-body{padding:clamp(1.4rem,4vw,2.4rem);background:var(--canvas-2);min-height:290px}
+.pane{display:none}
+.pane.on{display:block;animation:fade .35s var(--e)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.raw{font-size:.9rem;line-height:1.9;color:var(--ink-2);background:var(--card);
+  border:1px dashed var(--grid-2);border-radius:10px;padding:1.3rem;max-width:70ch}
+.structured{background:var(--card);border:1px solid var(--grid);border-radius:10px;
+  padding:1.4rem;max-width:70ch}
+.structured .h1{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.2rem}
+.structured .h1s{font-size:.82rem;color:var(--ink-3);margin-bottom:1.1rem;
+  padding-bottom:1.1rem;border-bottom:2px solid var(--ink)}
+.structured .grp{margin-bottom:1.05rem}
+.structured .grp:last-child{margin-bottom:0}
+.structured .lv{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:.35rem}
+.structured .h2t{font-size:.95rem;font-weight:700;margin-bottom:.3rem}
+.structured ul{list-style:none;font-size:.86rem;color:var(--ink-2);line-height:1.8}
+.structured li{padding-left:1.1rem;position:relative}
+.structured li::before{content:'✓';position:absolute;left:0;color:var(--blue);font-size:.78rem}
+.structured .cta-box{margin-top:1rem;background:var(--blue-2);border-radius:8px;padding:.8rem 1rem;
+  font-size:.85rem;font-weight:700;color:var(--blue)}
+.demo-foot{padding:1rem 1.5rem;border-top:1px solid var(--grid);font-size:.83rem;color:var(--ink-2);line-height:1.8}
+.demo-foot b{color:var(--ink)}
+
+/* ── 워크플로 ─────────────────── */
+.flowline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.3rem}
+@media(max-width:900px){.flowline{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flowline{grid-template-columns:1fr}}
+.wf{border:1px solid var(--grid);border-radius:14px;padding:1.35rem 1.3rem;background:var(--card)}
+.wf .n{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;color:var(--ink-3);margin-bottom:.5rem}
+.wf h4{font-size:.98rem;font-weight:700;margin-bottom:.7rem}
+.wf ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.wf li{font-family:var(--mono);font-size:.66rem;border:1px solid var(--grid-2);border-radius:6px;
+  padding:.22rem .5rem;color:var(--ink-2)}
+.wf li.ai{border-color:var(--blue);color:var(--blue);background:var(--blue-2)}
+.wf p{font-size:.83rem;color:var(--ink-2);line-height:1.75}
+.wf-note{margin-top:1.6rem;border-left:3px solid var(--blue);padding:.5rem 0 .5rem 1.15rem;
+  font-size:.9rem;color:var(--ink-2);line-height:1.9;max-width:74ch}
+.wf-note b{color:var(--ink);font-weight:700}
+
+/* ── 기업 트랙 탭 ─────────────────── */
+.tabs{display:flex;gap:.5rem;margin-top:2.2rem;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--grid-2);background:var(--card);color:var(--ink-2);
+  padding:.7rem 1.2rem;border-radius:100px;font-size:.87rem;font-weight:600;cursor:pointer;transition:.22s}
+.tabs button:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.track{display:none;margin-top:1.4rem;border:1px solid var(--grid);border-radius:18px;overflow:hidden;background:var(--card)}
+.track.on{display:grid;grid-template-columns:.95fr 1.05fr;animation:fade .35s var(--e)}
+@media(max-width:880px){.track.on{grid-template-columns:1fr}}
+.track .why{padding:1.7rem 1.6rem;background:var(--canvas-2);border-right:1px solid var(--grid)}
+@media(max-width:880px){.track .why{border-right:none;border-bottom:1px solid var(--grid)}}
+.track .why .cat{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:.5rem}
+.track .why h3{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.9rem}
+.track .why h3 em{font-style:normal;color:var(--blue)}
+.track .why p{font-size:.9rem;color:var(--ink-2);line-height:1.9}
+.track .why p b{color:var(--ink);font-weight:700}
+.track .do{padding:1.7rem 1.6rem}
+.track .do h4{font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:1rem}
+.track .do ol{list-style:none;counter-reset:t}
+.track .do li{counter-increment:t;padding:.65rem 0 .65rem 2.1rem;position:relative;
+  border-bottom:1px dashed var(--grid);font-size:.9rem;line-height:1.75}
+.track .do li:last-child{border-bottom:none}
+.track .do li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:.72rem;
+  font-family:var(--mono);font-size:.66rem;color:var(--blue);font-weight:700}
+.track .do li span{display:block;font-size:.8rem;color:var(--ink-3);margin-top:.15rem}
+
+/* ── 이력 ─────────────────── */
+.tl{margin-top:2.3rem;border-top:1px solid var(--grid)}
+.tl-row{display:grid;grid-template-columns:10.5rem 1fr;gap:1.5rem;padding:1.2rem .2rem;
+  border-bottom:1px solid var(--grid)}
+@media(max-width:640px){.tl-row{grid-template-columns:1fr;gap:.3rem}}
+.tl-row .w{font-family:var(--mono);font-size:.73rem;color:var(--ink-3);padding-top:.2rem}
+.tl-row h4{font-size:.99rem;font-weight:700;margin-bottom:.15rem}
+.tl-row .o{font-size:.8rem;color:var(--ink-3);margin-bottom:.45rem}
+.tl-row p{font-size:.86rem;color:var(--ink-2);line-height:1.8}
+.pill{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;
+  background:var(--blue-2);color:var(--blue);border-radius:5px;padding:.12rem .42rem;
+  vertical-align:.12em;margin-left:.35rem;font-weight:700}
+details.side{margin-top:1.5rem;border:1px dashed var(--grid-2);border-radius:12px}
+details.side summary{cursor:pointer;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;
+  color:var(--ink-3);padding:.9rem 1.15rem;text-transform:uppercase}
+details.side summary:hover{color:var(--blue)}
+details.side .in{padding:0 1.15rem 1.1rem;font-size:.84rem;color:var(--ink-2);line-height:1.85}
+
+/* ── 연락 ─────────────────── */
+.contact{background:var(--ink);color:var(--canvas);border-top:none}
+.contact h2.sec{color:var(--canvas)}
+.contact .sec-label{color:#6C8BFF}
+.contact .sec-label::after{background:rgba(255,255,255,.14)}
+.c-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);
+  align-items:start;margin-top:2rem}
+@media(max-width:860px){.c-grid{grid-template-columns:1fr}}
+.c-grid .say{font-size:clamp(1.35rem,3.2vw,2rem);font-weight:800;line-height:1.5;letter-spacing:-.03em}
+.c-grid .say em{font-style:normal;color:#6C8BFF}
+.c-grid .cta{margin-top:1.9rem}
+.contact .btn-p{background:#6C8BFF;color:#0B0C0F}
+.contact .btn-s{border-color:rgba(255,255,255,.28);color:var(--canvas)}
+.contact .btn-s:hover{border-color:#6C8BFF;color:#6C8BFF}
+.c-list{border-top:1px solid rgba(255,255,255,.16)}
+.c-list div{display:flex;gap:1rem;padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.11);font-size:.88rem}
+.c-list dt{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.42);width:5.5rem;flex:none;padding-top:.22rem}
+.c-list dd a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28)}
+.c-list dd a:hover{color:#6C8BFF;border-color:#6C8BFF}
+footer{background:var(--ink);color:rgba(255,255,255,.38);padding:1.8rem 0 3rem;
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.08em;text-align:center}
+
+.rise{opacity:0;transform:translateY(16px);transition:opacity .7s var(--e),transform .7s var(--e)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}.eyebrow i{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="logo">박세은<i>.</i></span>
+    <nav>
+      <a href="#answers">직답</a>
+      <a href="#cases">케이스</a>
+      <a href="#demo">위계 설계</a>
+      <a href="#workflow">워크플로</a>
+      <a href="#tracks">기여 제안</a>
+      <a href="#record">이력</a>
+      <a href="#contact">연락</a>
+    </nav>
+    <button class="tgl" id="tgl" aria-label="밝기 전환">◑</button>
+  </div>
+</div>
+
+<!-- 히어로 -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow rise"><i></i> 2026 하반기 신입 지원 중</span>
+      <h1 class="head rise">정보를 <em>구조화하는</em><br>편집디자이너</h1>
+      <p class="lead rise">
+        어린이집에서 2년간 매달 리플렛과 포스터를 만들어 <b>실제 학부모에게 배포</b>했습니다.
+        이 페이지는 결과물만이 아니라 <b>그 결과물에 도달한 판단</b>을 보여줍니다.
+      </p>
+
+      <div class="metrics rise">
+        <div><b>2년</b><span>실사용자 대상<br>인쇄물 제작</span></div>
+        <div><b>20건<span class="chk">확인</span></b><span>제작·배포한<br>리플렛·포스터·사진첩</span></div>
+        <div><b>우수상</b><span>푸르니보육지원재단<br>이모티콘 공모전</span></div>
+      </div>
+
+      <div class="cta rise">
+        <a class="btn btn-p" href="mailto:seeun3258@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%84%B8%EC%9D%80%20%ED%8E%B8%EC%A7%91%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88">이메일로 연락하기 →</a>
+        <a class="btn btn-s" href="#cases">케이스 스터디 보기</a>
+      </div>
+    </div>
+
+    <div class="collage rise">
+      <figure><img src="../assets/work-photobook-chuseok.jpg" alt="추석맞이 한마당 행사 사진첩. 10개 활동 사진을 2행 5열 그리드로 배치."></figure>
+      <figure><img src="../assets/work-leaflet-cover.jpg" alt="바자회 안내 리플렛 표지."></figure>
+      <figure><img src="../assets/work-emoticon.jpg" alt="푸르니보육지원재단 이모티콘 공모전 우수상 수상작 12종."></figure>
+    </div>
+  </div>
+</header>
+
+<!-- 직답 -->
+<section id="answers">
+  <div class="wrap">
+    <div class="sec-label rise">Straight Answers</div>
+    <h2 class="sec rise">먼저 궁금하실 세 가지에 답합니다</h2>
+    <p class="sec-sub rise">신입 지원서를 하루에 수십 건 보시는 걸 압니다. 아래 세 가지가 걸리면 아래로 내려가지 않으실 테니 먼저 답하겠습니다.</p>
+
+    <div class="qa">
+      <article class="rise">
+        <div class="q">아동보육 전공인데 왜 편집디자인인가요?</div>
+        <div class="a">직무 전환이 아니라 <b>같은 일의 연장</b>입니다. 어린이집 담임교사의 업무에는 매달 행사 리플렛·포스터 제작이 포함됩니다. 저는 2년간 그 업무를 맡았고, 재미가 아니라 <b>실무로</b> 인쇄물을 만들었습니다. 그 일이 좋아서 도구를 정식으로 배우러 왔습니다.</div>
+      </article>
+      <article class="rise">
+        <div class="q">도구는 어디까지 다루시나요?</div>
+        <div class="a">InDesign · Illustrator · Photoshop <b>중급</b>. 2026년 3월부터 서울시중부기술교육원 컴퓨터그래픽디자인 실무자 양성과정에서 학습 중이고, 과정 중 <b>GTQ 일러스트 1급 · GTQ 그래픽기술자격 1급</b>을 취득해 실력을 외부 기준으로 검증했습니다.</div>
+      </article>
+      <article class="rise">
+        <div class="q">마감과 책임감은요?</div>
+        <div class="a">어린이집 행사는 <b>날짜를 미룰 수 없습니다.</b> 행사 전에 배포되지 않은 리플렛은 아무 의미가 없습니다. 2년간 그 조건에서 일정을 지켰고, 아동 얼굴 노출 같은 <b>사고가 나면 안 되는 항목은 별도 검열 절차</b>를 만들어 관리했습니다.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 케이스 -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-label rise">Case Studies</div>
+    <h2 class="sec rise">무엇을 만들었고, 왜 그렇게 만들었는가</h2>
+    <p class="sec-sub rise">각 케이스는 <b>요청 → 선별 → 위계 설계 → 검열·배포</b> 네 단계로 정리했습니다. 결과 이미지보다 그 사이의 판단이 제가 보여드릴 수 있는 것입니다.</p>
+
+    <!-- CASE 01 -->
+    <article class="case rise">
+      <div class="case-hd">
+        <span class="idx">CASE 01</span>
+        <h3>행복 나눔 가게 — 바자회 안내 리플렛</h3>
+        <span class="tag">Leaflet · 2단 접지</span>
+      </div>
+
+      <div class="flow">
+        <div class="step"><div class="no">STEP 01</div><h4>요청 접수</h4><p>바자회 안내. 인사말·일정·환전 방법·준비물·봉사자 모집까지 다섯 갈래의 내용.</p></div>
+        <div class="step"><div class="no">STEP 02</div><h4>선별</h4><p>학부모는 이 종이를 냉장고에 붙이고 3초씩 본다. 표지에서 정보를 전부 뺐다.</p></div>
+        <div class="step"><div class="no">STEP 03</div><h4>위계 설계</h4><p>읽을거리(인사말)와 해야 할 일(환전·준비물·봉사)을 분리하고 후자에만 체크 표시.</p></div>
+        <div class="step"><div class="no">STEP 04</div><h4>배포</h4><p>가정통신문 동봉 + 현관 게시. 문의 경로를 담임교사 한 곳으로 통일.</p></div>
+      </div>
+
+      <div class="case-body">
+        <div class="shots two">
+          <figure class="shot">
+            <img src="../assets/work-leaflet-cover.jpg" alt="바자회 리플렛 표지. 크라프트 질감 위 제목과 일러스트만 배치.">
+            <figcaption>표지 — 제목과 그림만. 표지의 목적은 설명이 아니라 '펼치게 만들기'</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/work-leaflet-inside.jpg" alt="리플렛 내지. 환전 안내·준비물·봉사자 모집이 체크 표시로 구획됨.">
+            <figcaption>내지 — 해야 할 일에만 체크 표시 (일부는 개인정보로 가림 처리)</figcaption>
+          </figure>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <div class="k">설계 판단 ①</div>
+            <p><b>표지에서 정보를 뺀 것이 이 작업의 핵심 결정입니다.</b> 처음에는 일정과 장소를 표지에 넣었는데, 그러면 표지가 공지문이 됩니다. 표지가 해야 할 일은 딱 하나 — 학부모가 종이를 펼치게 만드는 것이라고 정리했습니다.</p>
+          </div>
+          <div class="note">
+            <div class="k">설계 판단 ②</div>
+            <p>내지는 <b>'읽는 것'과 '하는 것'을 물리적으로 분리</b>했습니다. 인사말은 왼쪽에 흘려두고, 환전·준비물·봉사자 모집은 오른쪽에 체크 항목으로 세웠습니다. 학부모가 급할 때 오른쪽만 봐도 행사가 돌아가게 하는 구조입니다.</p>
+          </div>
+          <div class="note">
+            <div class="k">결과</div>
+            <p>원장·주임 선생님으로부터 "내용이 눈에 들어온다"는 평가를 받았고 이후 행사 인쇄물 제작을 계속 맡았습니다. 봉사자 신청 경로를 한 곳으로 모은 뒤 문의 혼선이 줄었습니다.<span class="chk">수치 확인</span></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 02 -->
+    <article class="case rise">
+      <div class="case-hd">
+        <span class="idx">CASE 02</span>
+        <h3>행사 사후 사진첩 — 밥이야~호 / 추석맞이 한마당</h3>
+        <span class="tag">Photo Book · 사후 보고</span>
+      </div>
+
+      <div class="flow">
+        <div class="step"><div class="no">STEP 01</div><h4>요청 접수</h4><p>행사 하나에 사진 수백 장. 학부모와 원 모두에게 나갈 사후 보고물 필요.</p></div>
+        <div class="step"><div class="no">STEP 02</div><h4>선별</h4><p>기준 3개 확정 — 표준보육과정 영역 균등 / 반별 동일 수량 / 아동이 활동하는 장면.</p></div>
+        <div class="step"><div class="no">STEP 03</div><h4>위계 설계</h4><p>반(班) → 활동 → 사진 순서로 고정. 활동명을 사진 아래 라벨로 못박음.</p></div>
+        <div class="step"><div class="no">STEP 04</div><h4>검열 · 배포</h4><p>게시 전 아동 얼굴 모자이크 처리를 표준 절차로 분리. 원내 게시 + 가정 배포.</p></div>
+      </div>
+
+      <div class="case-body">
+        <div class="shots two">
+          <figure class="shot">
+            <img src="../assets/work-photobook-picnic.jpg" alt="밥이야~호 사진첩. 나비반·토끼반을 좌우로 나누고 활동 사진을 대칭 배치.">
+            <figcaption>반을 좌우 대칭으로 — 학부모가 자기 아이의 반을 즉시 찾도록</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/work-photobook-chuseok.jpg" alt="추석맞이 한마당 사진첩. 활동 10종을 2행 5열 균등 그리드로 배치.">
+            <figcaption>활동 10종 균등 그리드 — 라벨 색을 순환시켜 시선이 고이지 않게</figcaption>
+          </figure>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <div class="k">설계 판단 ①</div>
+            <p><b>사진을 고르기 전에 고르는 기준부터 만들었습니다.</b> 예쁜 사진을 고르면 특정 아이·특정 활동에 쏠립니다. 표준보육과정 영역이 균등하게 들어가고 반별 수량이 같도록 규칙을 먼저 세운 뒤 그 규칙에 맞는 사진을 찾았습니다.</p>
+          </div>
+          <div class="note">
+            <div class="k">설계 판단 ②</div>
+            <p>학부모가 이 종이에서 찾는 답은 <b>'우리 아이가 무엇을 했는가'</b> 하나입니다. 그래서 반(班)을 최상위 층으로 올리고 활동명을 캡션이 아니라 <b>색 라벨로 고정</b>했습니다. 설명 없이도 읽히는 상태를 목표로 했습니다.</p>
+          </div>
+          <div class="note">
+            <div class="k">결과</div>
+            <p>이후 행사 사후 보고물의 <b>기본 틀로 계속 사용</b>되었습니다. 얼굴 노출 검열을 별도 절차로 분리한 것이 반복 제작에서 가장 유효했습니다 — 디자인 단계와 리스크 관리 단계를 섞지 않는 것.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 03 -->
+    <article class="case rise">
+      <div class="case-hd">
+        <span class="idx">CASE 03</span>
+        <h3>푸르니보육지원재단 이모티콘 공모전 — 우수상</h3>
+        <span class="tag">Character · 공모전 수상</span>
+      </div>
+
+      <div class="flow">
+        <div class="step"><div class="no">STEP 01</div><h4>요청 접수</h4><p>재단 소속 교사 대상 이모티콘 공모전. 사용자가 좁고 명확한 집단.</p></div>
+        <div class="step"><div class="no">STEP 02</div><h4>선별</h4><p>일반적인 감정 표현 대신 이 직군만 아는 상황만 채택.</p></div>
+        <div class="step"><div class="no">STEP 03</div><h4>위계 설계</h4><p>한 칸 = 한 장면. 설명할 여백이 없으므로 문장과 그림을 동시에 읽히게 압축.</p></div>
+        <div class="step"><div class="no">STEP 04</div><h4>브랜드 반영</h4><p>재단 상징색과 교사들이 실제 쓰는 물품을 캐릭터에 넣어 정체성을 장면 안에 배치.</p></div>
+      </div>
+
+      <div class="case-body">
+        <div class="shots">
+          <figure class="shot">
+            <img src="../assets/work-emoticon.jpg" alt="이모티콘 12종 시트. '선생님이 최고', '도와줘', '커피 타임', '열일' 등 보육교사 일상 상황.">
+            <figcaption>12종 세트 — 동료 교사들이 실제로 주고받는 말에서 출발</figcaption>
+          </figure>
+        </div>
+        <div class="notes">
+          <div class="note">
+            <div class="k">설계 판단 ①</div>
+            <p>"기쁨·슬픔" 같은 <b>보편 감정을 버리고 직군의 언어를 골랐습니다.</b> "도와줘", "열일", "선생님 잘 있지요?", "우리 애들 많이 컸다" — 이 문장들은 보육교사가 아니면 쓰지 않습니다. 좁힐수록 공감은 깊어집니다.</p>
+          </div>
+          <div class="note">
+            <div class="k">설계 판단 ②</div>
+            <p>재단 상징색과 교사들이 쓰는 물품을 캐릭터 안에 넣어 <b>브랜드를 설명하지 않고 보이게</b> 했습니다. 로고를 붙이는 대신 장면 자체가 그 조직의 것으로 읽히게 하는 방식입니다.</p>
+          </div>
+          <div class="note">
+            <div class="k">결과 · 연결</div>
+            <p><b>우수상 수상.</b> 한 장에 전체 메시지를 압축하는 훈련이었고, 이는 책 표지·아이콘·시리즈 일관성을 다루는 편집 실무와 직접 연결됩니다. (참가 규모<span class="chk">확인</span>)</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 위계 데모 -->
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-label rise">Information Hierarchy</div>
+    <h2 class="sec rise">'정보를 구조화한다'가 실제로 무엇인지</h2>
+    <p class="sec-sub rise">주장 대신 보여드리겠습니다. 아래는 어린이집에서 실제로 받았던 형태의 행사 공지 원문과, 제가 인쇄물로 옮길 때 만든 구조입니다.</p>
+
+    <div class="demo rise">
+      <div class="demo-hd">
+        <strong>바자회 안내 — 같은 내용, 다른 구조</strong>
+        <div class="switch" role="group" aria-label="보기 전환">
+          <button id="b-raw" aria-pressed="true">BEFORE</button>
+          <button id="b-str" aria-pressed="false">AFTER</button>
+        </div>
+      </div>
+      <div class="demo-body">
+        <div class="pane on" id="p-raw">
+          <div class="raw">
+            안녕하세요? 학부모님. 아이들이 함께 나눈다는 것의 의미를 배우고 자율과 존중을 경험할 수 있도록 이번에 행복 나눔 가게를 준비하였습니다. 행사는 5월 중 진행되며 아이들이 직접 물건을 사고파는 활동을 통해 경제 개념과 나눔의 가치를 배우게 됩니다. 참여를 원하시는 가정에서는 사용하지 않는 깨끗한 물품을 준비해 주시고, 당일 사용할 수 있는 교환권은 현관에서 미리 환전해 주시기 바랍니다. 또한 행사에 도움을 주실 수 있는 학부모님께서는 알림장 및 담임교사에게 참여 여부를 알려주시길 바랍니다. 학부모님들의 많은 관심과 참여 부탁드립니다.
+          </div>
+        </div>
+        <div class="pane" id="p-str">
+          <div class="structured">
+            <div class="h1">행복 나눔 가게에 초대합니다</div>
+            <div class="h1s">코레일오류동어린이집 · 바자회 안내</div>
+
+            <div class="grp">
+              <div class="lv">Level 1 — 읽는 것</div>
+              <div class="h2t">왜 하나요</div>
+              <div style="font-size:.86rem;color:var(--ink-2);line-height:1.8">아이들이 직접 사고파는 경험으로 나눔의 의미와 자율·존중을 배웁니다.</div>
+            </div>
+
+            <div class="grp">
+              <div class="lv">Level 2 — 하는 것</div>
+              <div class="h2t">가정에서 준비해 주세요</div>
+              <ul>
+                <li>사용하지 않는 깨끗한 물품</li>
+                <li>교환권 환전 — 행사 전 현관에서</li>
+              </ul>
+            </div>
+
+            <div class="grp">
+              <div class="lv">Level 3 — 행동 요청</div>
+              <div class="h2t">자원봉사자를 모집합니다</div>
+              <ul><li>알림장 또는 담임교사에게 참여 여부 회신</li></ul>
+              <div class="cta-box">→ 문의는 담임교사 한 곳으로</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-foot">
+        <b>바뀐 것은 문장이 아니라 층위입니다.</b> 원문은 '왜 하는지'와 '무엇을 해야 하는지'가 한 덩어리로 섞여 있어,
+        학부모가 준비물을 찾으려면 전체를 읽어야 합니다. 세 층으로 나누고 <b>행동 요청을 맨 아래 한 곳으로 모으면</b>
+        읽는 시간이 줄고 회신율이 올라갑니다. 편집디자인에서 제가 하고 싶은 일이 정확히 이것입니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 워크플로 -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-label rise">Workflow &amp; Tools</div>
+    <h2 class="sec rise">기획부터 검수까지, 어디에 무엇을 쓰는가</h2>
+    <p class="sec-sub rise">도구 목록을 나열하는 대신 작업 순서에 배치했습니다. <span class="mono" style="font-size:.8rem;color:var(--blue)">파란 태그</span>가 AI를 쓰는 지점입니다.</p>
+
+    <div class="flowline">
+      <div class="wf rise">
+        <div class="n">PHASE 01</div>
+        <h4>기획 · 리서치</h4>
+        <ul><li class="ai">리서치 자동화</li><li class="ai">Claude</li><li>한글</li></ul>
+        <p>유사 발행물 조사와 독자 반응 요약으로 정보 수집 시간을 단축합니다. 무엇을 담을지는 여기서 정합니다.</p>
+      </div>
+      <div class="wf rise">
+        <div class="n">PHASE 02</div>
+        <h4>시안 · 무드보드</h4>
+        <ul><li class="ai">이미지 생성 AI</li><li>Illustrator</li><li>Photoshop</li></ul>
+        <p>표지 초기 단계에서 컬러 팔레트와 분위기 범위를 넓히는 용도로만 씁니다. 채택은 직접 판단합니다.</p>
+      </div>
+      <div class="wf rise">
+        <div class="n">PHASE 03</div>
+        <h4>조판 · 레이아웃</h4>
+        <ul><li>InDesign</li><li>Illustrator</li></ul>
+        <p>AI를 쓰지 않는 구간입니다. 정보 위계와 흐름을 결정하는 일이라 시간을 여기에 가장 많이 씁니다.</p>
+      </div>
+      <div class="wf rise">
+        <div class="n">PHASE 04</div>
+        <h4>교열 · 검수</h4>
+        <ul><li class="ai">Claude</li><li>체크리스트</li></ul>
+        <p>맞춤법·문장 호응·외래어와 숫자 표기 통일을 1차 점검합니다. 최종 판단과 책임은 사람이 집니다.</p>
+      </div>
+    </div>
+
+    <p class="wf-note rise">
+      <b>AI는 초교의 반복을 덜어낼 뿐, 무엇을 남기고 무엇을 뺄지는 정하지 못합니다.</b>
+      AI가 시안을 빠르게 만들수록 <b>선별과 검열</b>이 사람의 몫으로 남습니다.
+      제가 어린이집에서 2년간 반복한 일이 정확히 그 두 가지였습니다.
+    </p>
+  </div>
+</section>
+
+<!-- 기업 트랙 -->
+<section id="tracks">
+  <div class="wrap">
+    <div class="sec-label rise">Where I Fit</div>
+    <h2 class="sec rise">이 회사에서 맡고 싶은 일</h2>
+    <p class="sec-sub rise">같은 경력이라도 회사마다 필요한 부분이 다릅니다. 지원을 준비하는 세 곳에 대해 각각 정리했습니다.</p>
+
+    <div class="tabs rise" role="tablist">
+      <button role="tab" aria-selected="true" data-t="syspen">인쇄제조 디자인 · 시스펜</button>
+      <button role="tab" aria-selected="false" data-t="yuyeon">아트플랫폼 · 유연</button>
+      <button role="tab" aria-selected="false" data-t="mijin">도서출판 · 미진사</button>
+    </div>
+
+    <div class="track on" id="t-syspen">
+      <div class="why">
+        <div class="cat">인쇄 · 제조 디자인</div>
+        <h3><em>시스펜</em>에서</h3>
+        <p>인쇄로 넘어간 물건은 되돌릴 수 없습니다. 어린이집 행사는 날짜를 미룰 수 없었고, 잘못 나간 인쇄물은 다음 달까지 그대로 남았습니다.
+           <b>넘기기 전에 두 번 확인하는 습관</b>은 그 조건에서 만들어졌습니다.</p>
+      </div>
+      <div class="do">
+        <h4>맡고 싶은 일</h4>
+        <ol>
+          <li>텍스트 구조화 및 레이아웃 설계<span>반복 발행물의 포맷을 표준화해 제작 시간을 줄이는 일</span></li>
+          <li>인쇄 전 데이터 검수 보조<span>오탈자·표기 통일·항목 누락 체크리스트 운용</span></li>
+          <li>고객 요청사항의 정리와 번역<span>요청을 인쇄 사양 언어로 옮기는 중간 역할</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="track" id="t-yuyeon">
+      <div class="why">
+        <div class="cat">아트플랫폼 · 공연기획</div>
+        <h3><em>유연</em>에서</h3>
+        <p>공연 인쇄물은 <b>정보와 정서를 한 장에 같이 담아야</b> 합니다. 행사 리플렛에서 일정·준비물 같은 사실과 기대감을 공존시키는 일을 매달 반복했습니다.
+           어렸을 때부터 공연·전시의 리플렛과 프로그램북을 모아온 것이 이 일을 하고 싶은 이유입니다.</p>
+      </div>
+      <div class="do">
+        <h4>맡고 싶은 일</h4>
+        <ol>
+          <li>공연 포스터 · 프로그램북<span>관객이 읽는 순서를 설계하는 일</span></li>
+          <li>음반 · 북디자인 보조<span>한 장의 이미지로 전체 분위기를 전달하는 압축 — 이모티콘 작업의 연장</span></li>
+          <li>공연별 홍보물 시리즈 관리<span>서로 다른 공연을 같은 브랜드로 묶는 일관성</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="track" id="t-mijin">
+      <div class="why">
+        <div class="cat">예술 서적 출판</div>
+        <h3><em>미진사</em>에서</h3>
+        <p>예술 서적은 <b>긴 호흡의 지면에서 독자를 놓치지 않는 구조</b>가 핵심입니다.
+           사진첩 작업에서 수백 장 중 무엇을 남길지 기준을 세우고, 도판과 캡션의 관계를 고정하는 일을 반복했습니다. 같은 종류의 판단이라고 생각합니다.</p>
+      </div>
+      <div class="do">
+        <h4>맡고 싶은 일</h4>
+        <ol>
+          <li>본문 조판 및 챕터 구분<span>텍스트 흐름과 강조 요소의 배치</span></li>
+          <li>도판 배치 · 캡션 정리<span>이미지와 설명의 위계를 고정하는 일</span></li>
+          <li>시리즈 일관성 관리<span>여러 권을 한 시리즈로 읽히게 하는 규칙 운용</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cta rise" style="margin-top:2.4rem">
+      <a class="btn btn-p" href="mailto:seeun3258@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%84%B8%EC%9D%80%20%ED%8E%B8%EC%A7%91%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88">이야기 나누고 싶습니다 →</a>
+      <a class="btn btn-s" href="https://behance.net/parkseeun" target="_blank" rel="noopener">Behance에서 더 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 이력 -->
+<section id="record">
+  <div class="wrap">
+    <div class="sec-label rise">Record</div>
+    <h2 class="sec rise">이력</h2>
+
+    <div class="tl rise">
+      <div class="tl-row">
+        <div class="w">2026.03 — 2026.09</div>
+        <div>
+          <h4>컴퓨터그래픽디자인 실무자 양성과정<span class="pill">수료 예정</span></h4>
+          <div class="o">서울시중부기술교육원</div>
+          <p>편집디자인 실무 도구와 이론을 체계적으로 학습. 과정 중 GTQ 1급 2종 취득.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="w">2026.06.26</div>
+        <div>
+          <h4>GTQ 일러스트 1급 · GTQ 그래픽기술자격 1급</h4>
+          <div class="o">한국생산성본부</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="w">2023.03 — 2025.02</div>
+        <div>
+          <h4>담임교사 · 행사 인쇄물 제작 담당</h4>
+          <div class="o">코레일오류동어린이집</div>
+          <p>행사 포스터·리플렛 제작, 교육 주제에 맞춘 환경 구성, 행사 사후 사진첩 편집 담당.
+             재직 중 푸르니보육지원재단 이모티콘 공모전 우수상 수상.</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="w">2020.03 — 2023.02</div>
+        <div><h4>아동보육과 졸업</h4><div class="o">신구대학교 · 경기도 성남시</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="w">2017.03 — 2020.02</div>
+        <div><h4>인문계열 졸업</h4><div class="o">서울문영여자고등학교 · 서울 관악구</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="w">자격</div>
+        <div>
+          <h4>GTQ 일러스트 1급 · GTQ 그래픽기술자격 1급 · 보육교사 2급 · 사회복지사 2급</h4>
+          <div class="o">그 밖에 종이접기지도사(초급) · 한글 중급 · 엑셀 초급</div>
+        </div>
+      </div>
+    </div>
+
+    <details class="side rise">
+      <summary>＋ 그 밖의 근무 이력 (학습 기간 중 생활 유지)</summary>
+      <div class="in">
+        2025.06–2026.02 스시모도리 · 2025.08–2026.02 CU 누리에뜰 · 2021.09–2023.01 메가MGC커피 봉일시장점.<br>
+        양성과정 학습과 병행해 생활을 유지했습니다. 편집디자인 직무와 직접 관련은 없어 본 이력에서 분리했습니다.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 연락 -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-label rise">Contact</div>
+    <div class="c-grid">
+      <div class="rise">
+        <p class="say">정보를 <em>선별하고 구조화해</em><br>의미 있는 기억으로 남기는 일을<br>지면 위에서 계속하고 싶습니다.</p>
+        <div class="cta">
+          <a class="btn btn-p" href="mailto:seeun3258@naver.com?subject=%5B%EC%B1%84%EC%9A%A9%20%EB%AC%B8%EC%9D%98%5D%20%EB%B0%95%EC%84%B8%EC%9D%80%20%ED%8E%B8%EC%A7%91%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88">seeun3258@naver.com</a>
+          <a class="btn btn-s" href="tel:010-7529-5703">010-7529-5703</a>
+        </div>
+      </div>
+      <dl class="c-list rise">
+        <div><dt>Name</dt><dd>박세은 Park Seeun</dd></div>
+        <div><dt>Role</dt><dd>Editorial &amp; Publication Designer</dd></div>
+        <div><dt>Based</dt><dd>Seoul, Korea</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:seeun3258@naver.com">seeun3258@naver.com</a></dd></div>
+        <div><dt>Tel</dt><dd><a href="tel:010-7529-5703">010-7529-5703</a></dd></div>
+        <div><dt>Behance</dt><dd><a href="https://behance.net/parkseeun" target="_blank" rel="noopener">behance.net/parkseeun</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/seeun.log" target="_blank" rel="noopener">@seeun.log</a></dd></div>
+        <div><dt>Status</dt><dd>2026년 하반기 신입 지원 중</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 PARK SEEUN · PORTFOLIO 「구조(構造)」 EDITION</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, t=document.getElementById('tgl');
+  var saved=null; try{saved=localStorage.getItem('psb-theme')}catch(e){}
+  if(saved) root.setAttribute('data-theme',saved);
+  t.addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('psb-theme',n)}catch(e){}
+  });
+
+  // BEFORE / AFTER
+  var bRaw=document.getElementById('b-raw'), bStr=document.getElementById('b-str'),
+      pRaw=document.getElementById('p-raw'), pStr=document.getElementById('p-str');
+  function show(structured){
+    bRaw.setAttribute('aria-pressed',String(!structured));
+    bStr.setAttribute('aria-pressed',String(structured));
+    pRaw.classList.toggle('on',!structured);
+    pStr.classList.toggle('on',structured);
+  }
+  bRaw.addEventListener('click',function(){show(false)});
+  bStr.addEventListener('click',function(){show(true)});
+
+  // 기업 트랙 탭
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      b.setAttribute('aria-selected','true');
+      document.querySelectorAll('.track').forEach(function(tr){tr.classList.remove('on')});
+      document.getElementById('t-'+b.dataset.t).classList.add('on');
+    });
+  });
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rise').forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i,4)*55)+'ms';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
